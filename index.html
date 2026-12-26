@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Video ROI Calculator — Free Shop Tool</title>
+<meta name="description" content="Free calculator: how many extra orders does a product video need to pay for itself?">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1226;color:#f4f4fb}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 48px}h1{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:8px 0}
+.sub{color:#c9cbe8;font-size:17px}.badge{display:inline-block;background:#ffd23f;color:#191919;font-weight:800;border-radius:999px;padding:5px 12px}
+.card{background:#1a1e3d;border:1px solid #333a6e;border-radius:18px;padding:20px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}label{font-weight:700;font-size:14px}
+input{width:100%;margin-top:6px;padding:12px;border-radius:10px;border:1px solid #454e8f;background:#0f1226;color:#fff;font-size:17px}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.stat{background:#12163a;border-radius:14px;padding:16px}
+.stat b{display:block;font-size:30px;color:#ffd23f}.stat span{color:#c9cbe8;font-size:14px}
+#verdict{font-size:19px;font-weight:800;line-height:1.4}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+a.btn{background:#ffd23f;color:#191919;text-decoration:none;font-weight:900;padding:13px 18px;border-radius:12px}
+a.ghost{background:transparent;color:#ffd23f;border:2px solid #ffd23f}small{color:#9aa0c9}
+</style></head><body><main class="wrap">
+<span class="badge">FREE SHOP TOOL</span>
+<h1>Will a product video pay for itself?</h1>
+<p class="sub">Enter your numbers. See exactly how many extra orders a video needs to break even — before you spend anything.</p>
+<section class="card"><div class="grid">
+<label>Product price (USD)<input id="price" type="number" min="0" step="0.01" value="25"></label>
+<label>Profit margin (%)<input id="margin" type="number" min="1" max="100" step="1" value="40"></label>
+<label>Video cost (USD)<input id="cost" type="number" min="0" step="0.01" value="4"></label>
+<label>Daily product-page visitors<input id="visitors" type="number" min="0" step="1" value="200"></label>
+<label>Current conversion rate (%)<input id="cvr" type="number" min="0" step="0.1" value="2"></label>
+<label>Expected conversion lift (%)<input id="lift" type="number" min="0" step="1" value="15"></label>
+</div></section>
+<section class="card"><div class="out">
+<div class="stat"><b id="profit">–</b><span>profit per order</span></div>
+<div class="stat"><b id="orders">–</b><span>extra orders to break even</span></div>
+<div class="stat"><b id="extra">–</b><span>extra orders / day at your lift</span></div>
+<div class="stat"><b id="payback">–</b><span>days to pay back</span></div>
+<div class="stat"><b id="monthly">–</b><span>extra profit / month</span></div>
+</div><p id="verdict"></p>
+<div class="cta"><a class="btn" href="https://x.com/Johnsonjaebamy">$4 trial product video →</a>
+<a class="btn ghost" href="https://jandj-glitch.github.io/chibi-shop-studio/">More free shop tools</a></div>
+<p><small>Trial product video $4 (longer than 8 seconds) · Design $5 · Five designs $10. Estimates only — your real lift depends on product, hook and traffic quality.</small></p>
+</section></main>
+<script>
+const $=id=>document.getElementById(id), fmt=(n,d=2)=>isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:d}):'∞';
+function calc(){
+ const price=+$('price').value||0, margin=(+$('margin').value||0)/100, cost=+$('cost').value||0,
+ vis=+$('visitors').value||0, cvr=(+$('cvr').value||0)/100, lift=(+$('lift').value||0)/100;
+ const profit=price*margin, need=profit>0?cost/profit:Infinity, extra=vis*cvr*lift;
+ const days=extra>0?need/extra:Infinity, monthly=extra*30*profit;
+ $('profit').textContent='$'+fmt(profit); $('orders').textContent=fmt(Math.ceil(need),0);
+ $('extra').textContent=fmt(extra); $('payback').textContent=isFinite(days)?fmt(Math.max(days,0.1),1):'∞';
+ $('monthly').textContent='$'+fmt(monthly,0);
+ $('verdict').textContent = !isFinite(days)
+   ? 'Add visitors, conversion or lift to see the payback.'
+   : days<=1 ? '✅ This video only needs about '+fmt(Math.ceil(need),0)+' extra order(s) — it can pay for itself almost immediately.'
+   : days<=30 ? '✅ Break-even in about '+fmt(days,1)+' days at your expected lift. Worth testing.'
+   : '⚠️ Payback looks slow at these numbers. Test a stronger hook, a best-seller, or higher-traffic product first.';
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc)); calc();
+</script></body></html>
